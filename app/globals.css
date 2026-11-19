@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+/* Modo oscuro por clase (.dark en <html>), con toggle manual */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Paleta Sistemas Javier: claro, azul + naranja ── */
+@theme {
+  --color-bg: #f6f8fc;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef3fb;
+  --color-line: rgb(21 101 216 / 0.12);
+
+  --color-blue: #1565d8; /* azul principal (contraste AA sobre blanco) */
+  --color-blue-soft: #3d8bff;
+  --color-sky: #e6f0ff;
+  --color-orange: #f26a10;
+  --color-orange-deep: #c2410c; /* naranja para texto chico (contraste AA) */
+  --color-peach: #fff1e6;
+
+  --color-ink: #0b1630;
+  --color-muted: #55627a;
+
+  --font-display: "Sora Variable", "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ── Modo oscuro: estilos de Blacksmith Lab ── */
+.dark {
+  --color-bg: #060a12;
+  --color-surface: #0b1220;
+  --color-surface-2: #111a2b;
+  --color-line: rgb(56 140 255 / 0.16);
+
+  --color-blue: #1e8bff;
+  --color-blue-soft: #3cc8ff;
+  --color-sky: rgb(30 139 255 / 0.14);
+  --color-orange: #ff7a1a;
+  --color-orange-deep: #ff9a4d; /* en oscuro, naranja más claro para texto */
+  --color-peach: rgb(255 122 26 / 0.14);
+
+  --color-ink: #f4f7fb;
+  --color-muted: #94a3b8;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-bg);
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(242 106 16 / 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Grilla técnica suave */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(21 101 216 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(21 101 216 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Puntos */
+.bg-dots {
+  background-image: radial-gradient(rgb(21 101 216 / 0.14) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+@layer components {
+.dark .card-hover:hover,
+.dark .card-hover:focus-within {
+  border-color: rgb(255 122 26 / 0.6);
+  box-shadow: 0 0 0 1px rgb(255 122 26 / 0.15), 0 18px 40px -18px rgb(255 122 26 / 0.45);
+}
+
+/* Tarjeta con elevación y borde que se enciende */
+.card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgb(11 22 48 / 0.04), 0 8px 24px -12px rgb(11 22 48 / 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.dark .card {
+  background: linear-gradient(180deg, #111a2b, #0b1220);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 10px 30px -18px rgb(0 0 0 / 0.8);
+}
+.card-hover:hover,
+.card-hover:focus-within {
+  transform: translateY(-4px);
+  border-color: rgb(242 106 16 / 0.45);
+  box-shadow: 0 2px 4px rgb(11 22 48 / 0.04), 0 22px 40px -18px rgb(242 106 16 / 0.35);
+}
+}
+
+/* Texto con degradé azul → naranja */
+.dark .bg-grid {
+  background-image:
+    linear-gradient(rgb(56 140 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(56 140 255 / 0.07) 1px, transparent 1px);
+}
+.dark .bg-dots {
+  background-image: radial-gradient(rgb(60 200 255 / 0.16) 1px, transparent 1.2px);
+}
+.dark .text-gradient {
+  background: linear-gradient(100deg, #3cc8ff 5%, #7c6cff 48%, #ff7a1a 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-blue) 10%, #6a5cff 45%, var(--color-orange) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Líneas de circuito */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+.circuit-flow {
+  stroke-dasharray: 14 18;
+  animation: dash-flow 7s linear infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.pulse-soft {
+  animation: pulse-soft 2.4s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Aparición al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Ventana de terminal del hero (copiada del sitio anterior, v0.2) ── */
+.sjx-art {
+  position: relative;
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+}
+.sjx-glow {
+  position: absolute;
+  background: #1e8bff45;
+  filter: blur(80px);
+  width: 65%;
+  height: 70%;
+  border-radius: 50%;
+}
+.sjx-window {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  padding: 0 0 26px;
+  border-radius: 16px;
+  border: 1px solid #28557d;
+  background: #0b1220;
+  box-shadow: 0 30px 90px #0008;
+  overflow: hidden;
+  transform: rotate(-2deg);
+  color: #f4f7fb;
+}
+.sjx-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #111a2b;
+  padding: 14px;
+  border-bottom: 1px solid #274362;
+  color: #8399b0;
+  font-size: 0.72rem;
+}
+.sjx-top i {
+  width: 8px;
+  height: 8px;
+  background: #4d6984;
+  border-radius: 50%;
+}
+.sjx-top span {
+  margin-left: 10px;
+}
+.sjx-line {
+  font: 500 0.87rem/2.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 0 24px;
+}
+.sjx-line.first {
+  padding-top: 15px;
+}
+.sjx-line span {
+  color: #3cc8ff;
+}
+.sjx-line.muted {
+  color: #8598ae;
+}
+.sjx-line.success {
+  color: #ffb020;
+}
+.sjx-float {
+  position: absolute;
+  z-index: 1;
+  background: #111a2b;
+  border: 1px solid #1e8bff80;
+  border-radius: 9px;
+  padding: 11px 15px;
+  font-size: 0.82rem;
+  color: #f4f7fb;
+  box-shadow: 0 10px 25px #0006;
+}
+.sjx-float.one {
+  right: -13px;
+  top: 12px;
+}
+.sjx-float.two {
+  bottom: 0;
+  left: -16px;
+}
+@media (max-width: 900px) {
+  .sjx-art {
+    min-height: 360px;
+  }
+}
+@media (max-width: 680px) {
+  .sjx-art {
+    min-height: 310px;
+  }
+  .sjx-window {
+    transform: none;
+  }
+  .sjx-line {
+    font-size: 0.7rem;
+    padding: 0 15px;
+  }
+  .sjx-float {
+    font-size: 0.72rem;
+    padding: 8px;
+  }
+  .sjx-float.one {
+    right: 0;
+  }
+  .sjx-float.two {
+    left: 0;
+  }
+}
+
+/* Versión clara de la ventana de terminal (modo claro). El modo oscuro mantiene el original. */
+html:not(.dark) .sjx-glow {
+  background: #3d8bff38;
+}
+html:not(.dark) .sjx-window {
+  background: #ffffff;
+  border-color: #1565d838;
+  color: #0b1630;
+  box-shadow: 0 30px 70px -20px #0b163033, 0 8px 20px -10px #1565d822;
+}
+html:not(.dark) .sjx-top {
+  background: #eef3fb;
+  border-bottom-color: #1565d824;
+  color: #55627a;
+}
+html:not(.dark) .sjx-top i {
+  background: #b9c6d8;
+}
+html:not(.dark) .sjx-line span {
+  color: #1565d8;
+}
+html:not(.dark) .sjx-line.muted {
+  color: #7a879c;
+}
+html:not(.dark) .sjx-line.success {
+  color: #c2410c;
+}
+html:not(.dark) .sjx-float {
+  background: #ffffff;
+  border-color: #1565d84d;
+  color: #0b1630;
+  box-shadow: 0 10px 25px -8px #0b163033;
+}

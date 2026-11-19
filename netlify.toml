@@ -1,0 +1,8 @@
+# Configuración de Netlify para la landing de Blacksmith Lab.
+# Next.js en modo export estático: el sitio publicado es la carpeta /out.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[functions]
+  directory = "netlify/functions"

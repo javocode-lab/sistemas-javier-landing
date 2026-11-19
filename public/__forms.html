@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head><meta charset="utf-8" /><title>Formularios — Blacksmith Lab</title><meta name="robots" content="noindex" /></head>
+  <body>
+    <!--
+      Esqueleto estático para que Netlify detecte el formulario en el deploy.
+      Los nombres de campo deben coincidir EXACTAMENTE con los que envía lib/contact.ts.
+    -->
+    <form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contacto" />
+      <input name="bot-field" />
+      <input type="hidden" name="ref" />
+      <input type="hidden" name="subject" />
+      <input type="text" name="name" />
+      <input type="text" name="company" />
+      <input type="tel" name="phone" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
