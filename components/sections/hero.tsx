@@ -15,7 +15,7 @@ export function Hero() {
         <div>
           <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm font-medium text-muted shadow-sm ring-1 ring-line">
             <span aria-hidden className="pulse-soft size-2 rounded-full bg-orange" />
-            Software · Automatización · IA
+            Software · Marketing · Automatización
           </p>
 
           <h1 id="hero-title" className="font-display text-[2.6rem] font-bold leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-[4.1rem]">
@@ -23,8 +23,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty sm:text-xl">
-            Desarrollo software de gestión, automatizaciones y asistentes con IA para comercios, gastronomía, salud y
-            organizaciones. Hecho a medida, sin vueltas.
+            Te ayudo con tus redes, diseño, marketing, turnos, chatbots y sistemas de gestión.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

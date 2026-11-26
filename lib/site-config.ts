@@ -4,7 +4,7 @@
  */
 export const siteConfig = {
   name: "Sistemas Javier",
-  tagline: "Software de gestión, automatización e IA para negocios",
+  tagline: "Soluciones digitales para emprendedores y pequeños negocios",
   url: "https://sistemasjavier.com.ar",
 
   /** Número en formato internacional sin "+" ni espacios. */

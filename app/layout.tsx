@@ -5,9 +5,9 @@ import "./globals.css";
 import { asset, siteConfig } from "@/lib/site-config";
 import { themeInitScript } from "@/components/theme-toggle";
 
-const title = "Sistemas Javier | Software de gestión, automatización e IA";
+const title = "Sistemas Javier | Soluciones digitales para emprendedores";
 const description =
-  "Sistemas de gestión a medida, automatizaciones y asistentes con IA para comercios, gastronomía, salud y organizaciones.";
+  "Sistemas de gestión a medida para emprendedores independientes";
 
 export const metadata: Metadata = {
   ...(siteConfig.url ? { metadataBase: new URL(siteConfig.url) } : {}),
