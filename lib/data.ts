@@ -15,7 +15,10 @@ import {
   Store,
   Users,
   UtensilsCrossed,
-  Workflow,
+  Share2,
+  Clapperboard,
+  Megaphone,
+  FileText,
 } from "lucide-react";
 
 /* ───────────────────────── Navegación ───────────────────────── */
@@ -28,26 +31,52 @@ export const navLinks = [
   { label: "Contacto", href: "#contacto" },
 ];
 
-/* ───────────────────────── Áreas de servicio (pocas, grandes) ───────────────────────── */
+/* ───────────────────────── Áreas de servicio ───────────────────────── */
 
-export type Area = { title: string; description: string; points: string[]; icon: LucideIcon; accent: "blue" | "orange" };
+export type Area = { title: string; description: string; icon: LucideIcon; accent: "blue" | "orange" };
 
 export const areas: Area[] = [
   {
-    title: "Sistemas de gestión a medida",
-    description:
-      "Software que se adapta a cómo trabaja tu negocio, no al revés. Todo en un solo lugar, accesible desde la compu o el celular.",
-    points: ["Ventas, stock y clientes", "Turnos y reservas", "Reportes y tableros"],
-    icon: Code2,
+    title: "Redes Sociales",
+    description: "Contenido y gestión de redes con identidad propia.",
+    icon: Share2,
     accent: "blue",
   },
   {
-    title: "Automatización e inteligencia artificial",
-    description:
-      "Menos tareas repetitivas y respuestas más rápidas. Conectamos tus herramientas y sumamos IA donde realmente suma.",
-    points: ["Chatbots para WhatsApp y web", "Avisos y procesos automáticos", "Integración entre sistemas"],
-    icon: Workflow,
+    title: "Diseño, Edición de Imágenes y Videos",
+    description: "Piezas visuales y videos que comunican tu marca.",
+    icon: Clapperboard,
     accent: "orange",
+  },
+  {
+    title: "Marketing Digital",
+    description: "Estrategia y acciones para que te encuentren y te elijan.",
+    icon: Megaphone,
+    accent: "blue",
+  },
+  {
+    title: "Turnos y Reservas",
+    description: "Turnos y reservas online, sin agenda en papel ni idas y vueltas por mensaje.",
+    icon: CalendarClock,
+    accent: "orange",
+  },
+  {
+    title: "Chatbots e Inteligencia Artificial",
+    description: "Asistentes que responden consultas frecuentes y ayudan a vender, también por WhatsApp.",
+    icon: Bot,
+    accent: "blue",
+  },
+  {
+    title: "Sistemas de gestión a medida",
+    description: "Software que se adapta a cómo trabaja tu negocio, no al revés.",
+    icon: Code2,
+    accent: "orange",
+  },
+  {
+    title: "Edición y Redacción de Currículum Vitae (CV)",
+    description: "Redacción y edición de CV para que muestres tu experiencia con claridad.",
+    icon: FileText,
+    accent: "blue",
   },
 ];
 

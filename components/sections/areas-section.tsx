@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { areas, highlights } from "@/lib/data";
@@ -13,15 +12,15 @@ export function AreasSection() {
           eyebrow="Servicios"
           title={
             <>
-              Dos especialidades, <span className="text-gradient">foco total.</span>
+              Soluciones digitales para <span className="text-gradient">emprendedores y pequeños negocios.</span>
             </>
           }
-          description="En lugar de hacer de todo un poco, me concentro en lo que más impacto tiene en el día a día de un negocio."
+          description="Empezamos por lo que más necesitás, con trato directo."
         />
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          {areas.map(({ title, description, points, icon: Icon, accent }, i) => (
-            <Reveal key={title} delay={i * 100}>
+        <div className="mt-12 flex flex-wrap justify-center gap-5">
+          {areas.map(({ title, description, icon: Icon, accent }, i) => (
+            <Reveal key={title} delay={(i % 3) * 100} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
               <article className="card card-hover relative h-full overflow-hidden p-7 sm:p-9">
                 <div
                   aria-hidden
@@ -40,14 +39,6 @@ export function AreasSection() {
                 </span>
                 <h3 className="relative mt-6 font-display text-2xl font-bold">{title}</h3>
                 <p className="relative mt-3 leading-relaxed text-muted">{description}</p>
-                <ul className="relative mt-6 space-y-2.5">
-                  {points.map((p) => (
-                    <li key={p} className="flex items-center gap-3 font-medium">
-                      <Check aria-hidden className={cn("size-5 shrink-0", accent === "blue" ? "text-blue" : "text-orange")} />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
               </article>
             </Reveal>
           ))}
