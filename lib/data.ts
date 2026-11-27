@@ -103,8 +103,34 @@ export type Niche = {
  */
 export const niches: Niche[] = [
   {
+    id: "salud-servicios",
+    title: "Salud y servicios profesionales",
+    description: "Para consultorios, prestadores y estudios que manejan agenda y documentación.",
+    icon: HeartPulse,
+    systems: [
+      {
+        name: "Turnos y agenda online",
+        description: "Reservas online con recordatorios automáticos para reducir ausencias.",
+        features: ["Agenda por profesional", "Reservas online", "Recordatorios por WhatsApp"],
+        icon: CalendarClock,
+      },
+      {
+        name: "Gestión de prestaciones",
+        description: "Organización de pacientes, profesionales y prestaciones en un solo sistema.",
+        features: ["Legajos", "Planificación", "Control operativo"],
+        icon: ClipboardCheck,
+      },
+      {
+        name: "Auditoría de documentación",
+        description: "Revisión de documentos PDF para detectar faltantes y errores antes de presentar.",
+        features: ["Lectura de PDFs", "Controles automáticos", "Reporte de observaciones"],
+        icon: FileSearch,
+      },
+    ],
+  },
+  {
     id: "comercios",
-    title: "Comercios y PyMEs",
+    title: "Comercios y emprendimientos",
     description: "Para ordenar ventas, stock y clientes sin depender de planillas ni cuadernos.",
     icon: Store,
     systems: [
@@ -149,35 +175,9 @@ export const niches: Niche[] = [
     ],
   },
   {
-    id: "salud-servicios",
-    title: "Salud y servicios profesionales",
-    description: "Para consultorios, prestadores y estudios que manejan agenda y documentación.",
-    icon: HeartPulse,
-    systems: [
-      {
-        name: "Turnos y agenda online",
-        description: "Reservas online con recordatorios automáticos para reducir ausencias.",
-        features: ["Agenda por profesional", "Reservas online", "Recordatorios por WhatsApp"],
-        icon: CalendarClock,
-      },
-      {
-        name: "Gestión de prestaciones",
-        description: "Organización de pacientes, profesionales y prestaciones en un solo sistema.",
-        features: ["Legajos", "Planificación", "Control operativo"],
-        icon: ClipboardCheck,
-      },
-      {
-        name: "Auditoría de documentación",
-        description: "Revisión de documentos PDF para detectar faltantes y errores antes de presentar.",
-        features: ["Lectura de PDFs", "Controles automáticos", "Reporte de observaciones"],
-        icon: FileSearch,
-      },
-    ],
-  },
-  {
     id: "finanzas-organizaciones",
-    title: "Finanzas y organizaciones",
-    description: "Para financieras, administraciones e instituciones con procesos de seguimiento.",
+    title: "Préstamos y cobranzas",
+    description: "Para prestamistas que necesitan controlar cuotas, cobranzas y vencimientos.",
     icon: Landmark,
     systems: [
       {
