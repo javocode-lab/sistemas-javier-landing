@@ -115,7 +115,7 @@ export const niches: Niche[] = [
         icon: CalendarClock,
       },
       {
-        name: "Gestión de prestaciones",
+        name: "Gestión de consultorios y centros de salud",
         description: "Organización de pacientes, profesionales y prestaciones en un solo sistema.",
         features: ["Legajos", "Planificación", "Control operativo"],
         icon: ClipboardCheck,
