@@ -15,7 +15,7 @@ export function AreasSection() {
               Soluciones digitales para <span className="text-gradient">emprendedores y pequeños negocios.</span>
             </>
           }
-          description="Empezamos por lo que más necesitás, con trato directo."
+          description="Empiezo por lo que más necesitás, con trato directo."
         />
 
         <div className="mt-12 flex flex-wrap justify-center gap-5">

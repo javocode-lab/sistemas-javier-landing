@@ -297,6 +297,8 @@ body {
 @media (max-width: 680px) {
   .sjx-art {
     min-height: 310px;
+    /* Lugar para que la etiqueta superior no tape el título de la ventana */
+    padding-top: 34px;
   }
   .sjx-window {
     transform: none;
@@ -311,6 +313,7 @@ body {
   }
   .sjx-float.one {
     right: 0;
+    top: 0;
   }
   .sjx-float.two {
     left: 0;

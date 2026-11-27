@@ -216,13 +216,13 @@ export const processSteps = [
   { number: "01", title: "Charlamos", description: "Me contás cómo trabajás y qué te gustaría mejorar." },
   { number: "02", title: "Propuesta", description: "Te presento una solución concreta, con alcance y tiempos claros." },
   { number: "03", title: "Desarrollo", description: "Construyo el sistema en etapas y lo vas viendo avanzar." },
-  { number: "04", title: "Puesta en marcha", description: "Lo dejamos funcionando y te acompaño en el uso real." },
+  { number: "04", title: "Puesta en marcha", description: "Lo dejo funcionando y te acompaño en el uso real." },
 ];
 
 /* ───────────────────────── Diferenciales cortos ───────────────────────── */
 
 export const highlights = [
   { title: "A tu medida", text: "Nada de sistemas genéricos que te obligan a cambiar tu forma de trabajar." },
-  { title: "Paso a paso", text: "Empezamos por lo que más te duele y crecemos desde ahí." },
+  { title: "Paso a paso", text: "Empiezo por lo que más te duele y el sistema crece desde ahí." },
   { title: "Trato directo", text: "Hablás con quien desarrolla tu sistema, sin intermediarios." },
 ];
