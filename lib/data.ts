@@ -19,6 +19,8 @@ import {
   Clapperboard,
   Megaphone,
   FileText,
+  Globe,
+  Workflow,
 } from "lucide-react";
 
 /* ───────────────────────── Navegación ───────────────────────── */
@@ -70,6 +72,18 @@ export const areas: Area[] = [
     title: "Sistemas de gestión a medida",
     description: "Software que se adapta a cómo trabaja tu negocio, no al revés.",
     icon: Code2,
+    accent: "orange",
+  },
+  {
+    title: "Páginas Web",
+    description: "Tu página web para mostrar lo que hacés y que te contacten fácil.",
+    icon: Globe,
+    accent: "blue",
+  },
+  {
+    title: "Automatizaciones de Procesos",
+    description: "Conecto tus herramientas y elimino tareas repetitivas.",
+    icon: Workflow,
     accent: "orange",
   },
   {
